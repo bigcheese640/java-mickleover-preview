@@ -7,6 +7,10 @@
 <meta name="description" content="JAVA Coffee, Cake & Kitchen, an independent café at 12 Uttoxeter Road in Mickleover, Derby.">
 <title>JAVA Coffee, Cake &amp; Kitchen | Mickleover</title>
 <link rel="stylesheet" href="site.css">
+<style>
+  .menu-grid[data-category-view] { grid-template-columns: minmax(0, 1fr); max-width: 54rem; }
+  .menu-jumps a[aria-current="true"] { background: var(--wine); color: var(--paper); border-color: var(--wine); }
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +34,7 @@
   <section class="menu content" id="menu" aria-labelledby="menu-title">
     <h2 id="menu-title">The menu</h2>
     <nav class="menu-jumps" aria-label="Menu sections">
-      <a href="#breakfast">Breakfast</a><a href="#lunch">Lunch</a><a href="#kids">Kids</a><a href="#afternoon-tea">Afternoon tea</a>
+      <a href="#breakfast">Breakfast</a><a href="#lunch">Lunch</a><a href="#kids">Kids</a><a href="#add-ons">Add-ons</a><a href="#afternoon-tea">Afternoon tea</a>
     </nav>
     <div class="menu-grid">
       <div id="breakfast"><h3>Breakfast</h3><ul>
@@ -57,7 +61,7 @@
         <li><div class="menu-item"><strong>Cheese Toastie</strong><span>£2.75</span></div></li>
         <li><div class="menu-item"><strong>Kids Box</strong><span>£3.95</span></div><p>Ham, cheese or tuna mayo sandwich with a packet of Pom-Bear, raisins and a Fruit Shoot.</p></li>
       </ul></div>
-      <div><h3>Add-ons</h3><ul>
+      <div id="add-ons"><h3>Add-ons</h3><ul>
         <li><div class="menu-item"><strong>Bacon</strong><span>£2.00</span></div></li>
         <li><div class="menu-item"><strong>Sausage</strong><span>£2.00</span></div></li>
         <li><div class="menu-item"><strong>Egg</strong><span>£1.00</span></div></li>
@@ -114,6 +118,32 @@
   </section>
 </main>
 <script>
+  const menuGrid = document.querySelector('.menu-grid');
+  const menuLinks = [...document.querySelectorAll('.menu-jumps a')];
+
+  function showMenuCategory(hash = location.hash) {
+    const selected = menuLinks.find(link => link.hash === hash) ?? menuLinks[0];
+    for (const link of menuLinks) {
+      const active = link === selected;
+      document.getElementById(link.hash.slice(1)).hidden = !active;
+      if (active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  menuGrid.dataset.categoryView = '';
+  showMenuCategory();
+  for (const link of menuLinks) {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showMenuCategory(link.hash);
+    });
+  }
+  window.addEventListener('hashchange', () => {
+    if (menuLinks.some(link => link.hash === location.hash)) showMenuCategory();
+  });
+
   const contactForm = document.getElementById('contact-form');
   const replyMethod = document.getElementById('reply-method');
   const replyDetail = document.getElementById('reply-detail');
