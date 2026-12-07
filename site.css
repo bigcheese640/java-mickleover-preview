@@ -99,7 +99,7 @@ footer { min-height: 5rem; padding-block: 1rem; font-size: .9rem; }
 
 @media (max-width: 720px) {
   .masthead, .content, .hero { width: calc(100% - 2rem); }
-  .hero, .visit-grid { grid-template-columns: 1fr; }
+  .hero, .visit-grid { grid-template-columns: minmax(0, 1fr); }
   figure { min-height: 12rem; aspect-ratio: 2 / 1; }
   .menu-grid ul { grid-template-columns: 1fr; }
 }
